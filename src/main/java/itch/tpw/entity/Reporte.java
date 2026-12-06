@@ -2,6 +2,7 @@ package itch.tpw.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -25,6 +26,13 @@ public class Reporte {
 
     @Column(name = "fecha_generacion", nullable = false)
     private LocalDateTime fechaGeneracion;
+
+    // Periodo que cubre el reporte (solo los de eventos). Null = todos los eventos, sin filtro de fechas.
+    @Column(name = "fecha_desde")
+    private LocalDate fechaDesde;
+
+    @Column(name = "fecha_hasta")
+    private LocalDate fechaHasta;
 
     @Column(name = "datos_resumen", columnDefinition = "LONGTEXT")
     private String datosResumen; 

@@ -51,5 +51,9 @@ public class EventoClient {
         private String estado;
         private Integer cupoMaximo;
         private Boolean esAlAireLibre;
+        private String categoriaNombre;
+        private String organizadorNombre;
+        private String fecha;    // "2026-12-04" (null si aun no tiene reserva)
+        private String fechaFin; // ultimo dia si dura varios dias
     }
 }

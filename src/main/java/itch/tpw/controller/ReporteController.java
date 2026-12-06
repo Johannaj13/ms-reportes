@@ -1,6 +1,7 @@
 
 package itch.tpw.controller;
 
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import itch.tpw.entity.Reporte;
 import itch.tpw.service.ReporteService;
+import itch.tpw.service.TiposReporte;
 
 @RestController
 @RequestMapping("/api/v1/reportes")
@@ -32,6 +34,12 @@ public class ReporteController {
     @GetMapping
     public ResponseEntity<List<Reporte>> listarReportes() {
         return ResponseEntity.ok(reporteService.listarTodos());
+    }
+
+    /** Catalogo de tipos de reporte (clave, nombre, si acepta periodo) para el selector del front. */
+    @GetMapping("/tipos")
+    public ResponseEntity<Collection<TiposReporte.Tipo>> listarTipos() {
+        return ResponseEntity.ok(TiposReporte.TODOS.values());
     }
 
     @GetMapping("/{id}")

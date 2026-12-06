@@ -30,7 +30,7 @@ public class ReportePdfService {
     public byte[] generarPdfReporte(Reporte reporte, JsonNode datos) throws Exception {
         // 1. Preparar el contexto de variables para Thymeleaf
         Context context = new Context();
-        context.setVariable("tipoReporte", reporte.getTipoReporte());
+        context.setVariable("tipoReporte", TiposReporte.tituloPdf(reporte.getTipoReporte()));
         context.setVariable("idReporte", reporte.getId());
         
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
