@@ -58,12 +58,11 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/error").permitAll()
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 
-                // TEMPORAL para pruebas locales sin token (descomentar al volver a proteger):
-                // .requestMatchers("/api/v1/reportes/**")
-                //     .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
+                // Reglas por rol (seguridad activa)
+                .requestMatchers("/api/v1/reportes/**")
+                    .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
 
-                .anyRequest().permitAll())
-                // .anyRequest().authenticated())
+                .anyRequest().authenticated())
             .addFilterBefore(new JwtAuthFilter(jwtService, validarSesion ? authClient : null),
                     UsernamePasswordAuthenticationFilter.class);
 
